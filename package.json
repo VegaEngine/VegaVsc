@@ -1,0 +1,84 @@
+{
+  "name": "vega-script-extension",
+  "displayName": "Vega Script Extension",
+  "description": "The script syntax highlighting extension for Vega Engine.",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:vegascript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/vega-script-extension.git"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "vegascript",
+        "aliases": [
+          "Vega Script",
+          "vegascript"
+        ],
+        "extensions": [
+          ".vrs"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "vegascript",
+        "scopeName": "source.vegartextension",
+        "path": "./syntaxes/vegascript.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "VegaRt Script Configuration",
+      "properties": {
+        "vegartextension.rootFolder": {
+          "type": "string",
+          "default": "",
+          "description": "Specifies the root folder for VegaRt scripts to resolve relative paths."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "vega.compile",
+        "title": "Vega: Compile Binaries"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "vega.compile",
+          "when": "true"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "18.17.0",
+    "@types/play-sound": "^1.1.2",
+    "@types/vscode": "1.85.0",
+    "@typescript-eslint/eslint-plugin": "^5.x",
+    "@typescript-eslint/parser": "^5.x",
+    "crc-32": "^1.2.2",
+    "eslint": "^8.x",
+    "typescript": "5.3.3"
+  },
+  "dependencies": {
+    "play-sound": "^1.1.6"
+  }
+}

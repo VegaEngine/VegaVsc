@@ -1,0 +1,313 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "VegaRt Script",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#labels"
+    },
+    {
+      "begin": "(text)\\s+(disp)\\s+",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.vegartextension" },
+        "2": { "name": "support.function.vegartextension" }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "begin": "(?=[^;]*)",
+          "end": "(?=$|;)",
+          "patterns": [
+            {
+              "name": "punctuation.definition.at-sign.vegartextension",
+              "match": "@"
+            },
+            {
+              "name": "string.unquoted.argument.vegartextension",
+              "match": "[^@;]+"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(text)\\s+(speak)\\s+",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.vegartextension" },
+        "2": { "name": "support.function.vegartextension" }
+      },
+      "end": "$",
+      "patterns": [
+        { "include": "#variables" },
+        { "include": "#numbers" },
+        {
+          "name": "punctuation.separator.argument.vegartextension",
+          "match": ",\\s*"
+        },
+        {
+          "begin": "(?=[^;]*)",
+          "end": "(?=$|;)",
+          "patterns": [
+            {
+              "name": "punctuation.definition.at-sign.vegartextension",
+              "match": "@"
+            },
+            {
+              "name": "string.unquoted.argument.vegartextension",
+              "match": "[^@;]+"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(choice)\\s+(add)\\s+",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.vegartextension" },
+        "2": { "name": "support.function.vegartextension" }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "begin": "(?=[^;]*)",
+          "end": "(?=$|;)",
+          "patterns": [
+            {
+              "name": "punctuation.definition.at-sign.vegartextension",
+              "match": "@"
+            },
+            {
+              "name": "string.unquoted.argument.vegartextension",
+              "match": "[^@;]+"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(choice)\\s+(show)\\s*",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.vegartextension" },
+        "2": { "name": "support.function.vegartextension" }
+      },
+      "end": "$",
+      "patterns": [
+        { "include": "#variables" }
+      ]
+    },
+    {
+      "begin": "(calc)\\s+(add|sub|mul|div|mod|set|random)\\s+",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.vegartextension" },
+        "2": { "name": "support.function.vegartextension" }
+      },
+      "end": "$",
+      "patterns": [
+        { "include": "#command-arguments" }
+      ]
+    },
+    {
+      "begin": "(sbrt)\\s+(jump|call|jump-if|call-if|ret|wait)\\s*",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.vegartextension" },
+        "2": { "name": "support.function.vegartextension" }
+      },
+      "end": "$",
+      "patterns": [
+        { "include": "#command-arguments" }
+      ]
+    },
+    {
+      "begin": "(sbrt)\\s+(next)\\s+",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.vegartextension" },
+        "2": { "name": "support.function.vegartextension" }
+      },
+      "end": "$",
+      "patterns": [
+        { "include": "#script-filepaths" }
+      ]
+    },
+    {
+      "begin": "(char)\\s+(enter|show|exit|hide|select|emote|move)\\s+",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.vegartextension" },
+        "2": { "name": "support.function.vegartextension" }
+      },
+      "end": "$",
+      "patterns": [
+        { "include": "#command-arguments" }
+      ]
+    },
+    {
+      "begin": "(sound)\\s+(play)\\s+",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.vegartextension" },
+        "2": { "name": "support.function.vegartextension" }
+      },
+      "end": "$",
+      "patterns": [
+        { "include": "#audio-filepaths" }
+      ]
+    },
+    {
+      "begin": "(env)\\s+(change|mute|unmute)\\s*",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.vegartextension" },
+        "2": { "name": "support.function.vegartextension" }
+      },
+      "end": "$",
+      "patterns": [
+        { "include": "#command-arguments" }
+      ]
+    },
+    {
+      "begin": "(image)\\s+(show)\\s+",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.vegartextension" },
+        "2": { "name": "support.function.vegartextension" }
+      },
+      "end": "$",
+      "patterns": [
+        { "include": "#image-filepaths" }
+      ]
+    },
+    {
+      "begin": "(image)\\s+(hide)\\s*",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.vegartextension" },
+        "2": { "name": "support.function.vegartextension" }
+      },
+      "end": "$",
+      "patterns": [
+        { "include": "#command-arguments" }
+      ]
+    },
+    {
+      "begin": "(SPECIAL)\\s+(SAVE|LOAD|ARREST|LOCK|UNLOCK|CRASH|END|NAMEINPUT)\\s*",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.vegartextension" },
+        "2": { "name": "support.function.vegartextension" }
+      },
+      "end": "$",
+      "patterns": [
+        { "include": "#command-arguments" }
+      ]
+    },
+    {
+      "begin": "(coll)\\s+(cg)\\s+",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.vegartextension" },
+        "2": { "name": "support.function.vegartextension" }
+      },
+      "end": "$",
+      "patterns": [
+        { "include": "#filepaths" }
+      ]
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.semicolon.vegartextension",
+          "match": ";.*$"
+        },
+        {
+          "name": "comment.line.double-slash.vegartextension",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "labels": {
+      "patterns": [
+        {
+          "name": "entity.name.function.label.vegartextension",
+          "match": "@[\\p{L}\\p{N}_-]+"
+        }
+      ]
+    },
+    "command-arguments": {
+      "patterns": [
+        {
+          "name": "punctuation.separator.argument.vegartextension",
+          "match": ",\\s*"
+        },
+        {
+          "include": "#variables"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#filepaths"
+        },
+        {
+          "include": "#labels"
+        },
+        {
+          "include": "#ids"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.language.vegartextension",
+          "match": "#(0|[1-9][0-9]{0,4}|[1-5][0-9]{5}|6[0-4][0-9]{4}|65[0-4][0-9]{3}|655[0-2][0-9]{2}|6553[0-5])\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.vegartextension",
+          "match": "\\b-?\\d+\\b"
+        }
+      ]
+    },
+    "filepaths": {
+      "patterns": [
+        {
+          "name": "string.unquoted.filepath.vegartextension",
+          "match": "[\\p{L}\\p{N}_\\/\\-\\.]+\\.(png|jpg|jpeg|gif|bmp)\\b"
+        }
+      ]
+    },
+    "script-filepaths": {
+      "patterns": [
+        {
+          "name": "string.unquoted.script-filepath.vegartextension",
+          "match": "[\\p{L}\\p{N}_\\/\\-\\.]+\\b"
+        }
+      ]
+    },
+    "image-filepaths": {
+      "patterns": [
+        {
+          "name": "string.unquoted.image-filepath.vegartextension",
+          "match": "[\\p{L}\\p{N}_\\/\\-\\.]+\\.(png|jpg|jpeg|gif|bmp)\\b"
+        }
+      ]
+    },
+    "audio-filepaths": {
+      "patterns": [
+        {
+          "name": "string.unquoted.audio-filepath.vegartextension",
+          "match": "[\\p{L}\\p{N}_\\/\\-\\.]+\\.(ogg|mp3|wav|flac|aac)\\b"
+        }
+      ]
+    },
+    "ids": {
+      "patterns": [
+        {
+          "name": "entity.name.type.id.vegartextension",
+          "match": "\\b(?!@)[\\p{L}\\p{N}_-]+\\b"
+        }
+      ]
+    }
+  },
+  "scopeName": "source.vegartextension"
+}
